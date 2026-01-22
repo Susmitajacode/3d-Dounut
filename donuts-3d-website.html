@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DONUTS - HAVE The Best Donuts Here</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #451A03;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #FEF9E7;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #EA580C;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #451A03;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #EA580C;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #EA580C;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FEF9E7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #92400E;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-button {
+            background: #EA580C;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-button:hover {
+            background: #C2410C;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+        }
+
+        .hero-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .hero-canvas {
+            width: 120%;
+            height: 700px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        /* Flavors Section */
+        .flavors-section {
+            background: #FFFEF7;
+            padding: 10rem 2rem;
+        }
+
+        .flavors-content {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #92400E;
+            margin-bottom: 3rem;
+        }
+
+        .flavors-grid {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .flavor-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .flavor-item:hover {
+            transform: translateY(-15px);
+        }
+
+        .flavor-canvas {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+        }
+
+        .flavor-name {
+            font-weight: 600;
+            color: #451A03;
+        }
+
+        /* Product Detail Section */
+        .product-section {
+            background: linear-gradient(135deg, #FEF9E7 0%, #FEF3C7 100%);
+            padding: 5rem 2rem;
+        }
+
+        .product-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9rem;
+            align-items: center;
+        }
+
+        .product-info h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #92400E;
+            margin-bottom: 1rem;
+        }
+
+        .product-info ul {
+            list-style: none;
+            padding-left: 1.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .product-info li {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .product-info li:before {
+            content: '•';
+            position: absolute;
+            left: -1.5rem;
+            color: #EA580C;
+            font-weight: bold;
+        }
+
+        .product-image-placeholder {
+            background: #FEF3C7;
+            border: 2px solid #FDE68A;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-image-placeholder p {
+            color: #92400E;
+            font-size: 1.2rem;
+        }
+
+        .product-details {
+            color: #451A03;
+        }
+
+        .product-details div {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        /* Customer Reviews Section - AUTO SLIDING */
+        .reviews-section {
+            background: #FEF9E7;
+            padding: 5rem 2rem;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .reviews-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .coverflow-container {
+            position: relative;
+            height: 450px;
+            margin-top: 3rem;
+            overflow: hidden;
+        }
+
+        .coverflow-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-slide {
+            position: absolute;
+            width: 350px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .review-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .review-slide.active .review-overlay {
+            transform: translateY(0);
+        }
+
+        .review-customer {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-stars {
+            color: #FFD700;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Slide positions - will be set dynamically */
+        .review-slide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .review-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .review-slide.prev-2,
+        .review-slide.next-2 {
+            opacity: 0.4;
+        }
+
+        .review-slide.prev-1,
+        .review-slide.next-1 {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content,
+            .product-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .flavors-grid {
+                gap: 2rem;
+            }
+
+            .coverflow-container {
+                height: 350px;
+            }
+
+            .review-slide {
+                width: 250px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo"><h3>GOO-NUTS</h3></a>
+        <ul class="nav-links">
+            <li><a href="#bakery">BAKERY</a></li>
+            <li><a href="#history">HISTORY</a></li>
+            <li><a href="#contact">CONTACT US</a></li>
+            <li><a href="#flavors">FLAVORS</a></li>
+        </ul>
+    </nav>
+    <div style="height:80px;"></div>
+
+    <!-- Fixed Chocolate Drip SVG -->
+    <div style="position:fixed;top:64px;left:0;width:100vw;z-index:999;height:100px;pointer-events:none;line-height:0;">
+      <svg width="100%" height="230" viewBox="0 0 1440 100" preserveAspectRatio="none" style="display:block;">
+        <g transform="scale(1,-1) translate(0,-100)">
+          <path fill="#794028" d="M0,0 
+            C40,0 50,65 80,65 C110,65 120,30 150,30 C180,30 190,70 220,70 
+            C250,70 260,40 290,40 C320,40 330,75 360,75 C390,75 400,35 430,35 
+            C460,35 470,60 500,60 C530,60 540,25 570,25 C600,25 610,80 640,80 
+            C670,80 680,45 710,45 C740,45 750,70 780,70 C810,70 820,30 850,30 
+            C880,30 890,65 920,65 C950,65 960,40 990,40 C1020,40 1030,75 1060,75 
+            C1090,75 1100,35 1130,35 C1160,35 1170,60 1200,60 C1230,60 1240,25 1270,25 
+            C1300,25 1310,70 1340,70 C1370,70 1380,40 1410,40 C1425,40 1433,55 1440,55 
+            L1440,100 L0,100 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1> HAVE THE BEST DONUTS HERE</h1>
+                <button class="hero-button">EAT IT!</button>
+            </div>
+            <div>
+                <canvas id="heroDonut" class="hero-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="flavors-section">
+        <div class="flavors-content">
+            <h2 class="section-title">HAVE YOUR FAVORITE</h2>
+            <div class="flavors-grid">
+                <div class="flavor-item">
+                    <canvas id="donut1" class="flavor-canvas"></canvas>
+                    <p class="flavor-name">Classic</p>
+                </div>
+                <div class="flavor-item">
+                    <canvas id="donut2" class="flavor-canvas"></canvas>
+                    <p class="flavor-name" style="color: #DB2777;">Strawberry</p>
+                </div>
+                <div class="flavor-item">
+                    <canvas id="donut3" class="flavor-canvas"></canvas>
+                    <p class="flavor-name" style="color: #CA8A04;">Lemon Glaze</p>
+                </div>
+                <div class="flavor-item">
+                    <canvas id="donut4" class="flavor-canvas"></canvas>
+                    <p class="flavor-name" style="color: #7C3AED;">Blueberry</p>
+                </div>
+                <div class="flavor-item">
+                    <canvas id="donut5" class="flavor-canvas"></canvas>
+                    <p class="flavor-name" style="color: #92400E;">Chocolate</p>
+                </div>
+                <div class="flavor-item">
+                    <canvas id="donut6" class="flavor-canvas"></canvas>
+                    <p class="flavor-name" style="color: #2cc8ce;">Vanilla</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section">
+        <div class="reviews-container">
+            <h2 class="section-title">CUSTOMER REVIEWS</h2>
+            <div class="coverflow-container">
+                <div class="coverflow-slider" id="coverflowSlider">
+                    <div class="review-slide active" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Sarah Johnson</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Best donuts I've ever had! The chocolate frosting is divine."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Michael Chen</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Fresh and fluffy! The strawberry glaze is my absolute favorite."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Emily Rodriguez</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Amazing quality! Classic glazed reminds me of childhood."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1514517521153-1be72277b32f?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">David Kim</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Perfect texture and flavors. The blueberry is out of this world!"</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Lisa Anderson</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Can't get enough! The lemon glaze is refreshing and delicious."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="5">
+                        <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">James Wilson</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Outstanding! The vanilla cream filling is heavenly and perfectly sweet."</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="6">
+                        <img src="https://images.unsplash.com/photo-1549312185-bc4e97d3a713?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Maria Garcia</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"Absolutely delicious! These donuts are worth every single bite. 10/10!"</p>
+                        </div>
+                    </div>
+                    <div class="review-slide" data-index="7">
+                        <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?w=400&h=400&fit=crop" alt="Donut Review">
+                        <div class="review-overlay">
+                            <div class="review-customer">Kevin Brown</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                            <p class="review-text">"I'm a donut enthusiast and these are hands down the best in town!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Section -->
+    <section class="product-section">
+        <div class="product-content">
+            <div class="product-info">
+                <h2>PB & CHOC</h2>
+                <ul>
+                    <li>Organic Peanut Butter</li>
+                    <li>Organic Cocoa Mass</li>
+                    <li>Stoneground Wheat</li>
+                    <li>Madagascar Vanilla</li>
+                    <li>Unrefined Cane Sugar</li>
+                </ul>
+            </div>
+            <div>
+                <div class="product-image-placeholder">
+                    <img src="https://img.freepik.com/premium-photo/doughnuts-2d-vector-illustration-cartoon-white-background_889056-22762.jpg?w=360" alt="">
+                </div>
+                <div class="product-details">
+                    <div><center>Available in <strong>traditional</strong> and <strong>gluten-free</strong></center></div>
+                    <div><center>Organic peanut butter filling.</center></div>
+                </div>
+            </div>
+            <div>
+                <div id="contact" style="text-align: center; margin-top: 2rem; color: #451A03;">
+                    <p>&copy; 2024 GOO-NUTS. All rights reserved.</p>   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Helper function to create a donut
+        function createDonut(options) {
+            const geometry = new THREE.TorusGeometry(1, 0.38, 33, 68);
+            const material = new THREE.MeshStandardMaterial({
+                color: options.color,
+                roughness: 1,
+                metalness: 0.3
+            });
+            const donut = new THREE.Mesh(geometry, material);
+
+            // Add frosting/topping
+            if (options.topping) {
+                const toppingGeometry = new THREE.TorusGeometry(1.2, 0.25, 32, 64, Math.PI * 3 * 0.9);
+                const toppingMaterial = new THREE.MeshStandardMaterial({
+                    color: options.topping,
+                    roughness: 0.25,
+                    metalness: 0.4
+                });
+                const topping = new THREE.Mesh(toppingGeometry, toppingMaterial);
+                topping.position.y = 0.18;
+                topping.rotation.x = Math.PI / 6;
+                donut.add(topping);
+            }
+
+            // Add sprinkles
+            if (options.sprinkles) {
+                for (let i = 0; i < 22; i++) {
+                    const theta = (i / 22) * 2 * Math.PI;
+                    const rad = 1.09 + Math.random() * 0.22;
+                    const h = 0.46;
+                    const r = 0.06;
+                    
+                    const sprinkleGeometry = new THREE.SphereGeometry(r, 12, 7);
+                    const sprinkleMaterial = new THREE.MeshStandardMaterial({
+                        color: options.sprinkles[i % options.sprinkles.length],
+                        metalness: 0.7
+                    });
+                    const sprinkle = new THREE.Mesh(sprinkleGeometry, sprinkleMaterial);
+                    sprinkle.position.set(
+                        rad * Math.cos(theta),
+                        h + Math.random() * 0.08,
+                        rad * Math.sin(theta)
+                    );
+                    sprinkle.rotation.x = Math.random() * Math.PI;
+                    donut.add(sprinkle);
+                }
+            }
+
+            return donut;
+        }
+
+        // Initialize hero donut
+        function initHeroDonut() {
+            const canvas = document.getElementById('heroDonut');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+            renderer.setClearColor(0x000000, 0);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(70, canvas.offsetWidth / canvas.offsetHeight, 0.1, 550);
+            camera.position.set(0, 0, 4.2);
+
+            // Lighting
+            const keyLight = new THREE.DirectionalLight(0xffb37a, 0.75);
+            keyLight.position.set(2, 6, 7);
+            scene.add(keyLight);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.86));
+
+            // Create main donut
+            const donut = createDonut({
+                color: 0x502c11,
+                topping: 0xffd966,
+                sprinkles: [0xff5c5c, 0x5cd65c, 0x5c5cff, 0xffff5c, 0xff5cff]
+            });
+            scene.add(donut);
+
+            // Animation
+            function animate() {
+                donut.rotation.y += 0.012;
+                donut.rotation.x = 0.16 * Math.sin(Date.now() * 0.0008);
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Initialize flavor donuts
+        const donutPresets = [
+            { color: 0xf8eacc, topping: 0xc4723c },
+            { color: 0xf7cee0, topping: 0xffb4eb, sprinkles: [0xe65c9c, 0xfced51, 0xffffff, 0x4339f7, 0x72eca0] },
+            { color: 0xf8e690, topping: 0xfffa84 },
+            { color: 0xefcfff, topping: 0x431fa8, sprinkles: [0x7e93f3, 0xeacadb, 0xf4efc9, 0xd377f3] },
+            { color: 0x523017, topping: 0x2d1818 },
+            { color: 0xfff8e1, topping: 0xfffacd }
+        ];
+
+        function initFlavorDonuts() {
+            for (let i = 0; i < 6; i++) {
+                const canvas = document.getElementById('donut' + (i + 1));
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setSize(150, 150);
+                renderer.setClearColor(0x000000, 0);
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 50);
+                camera.position.set(0, 0, 3.1);
+
+                scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+                const light = new THREE.DirectionalLight(0xffc56a, 0.44);
+                light.position.set(1, 2, 5);
+                scene.add(light);
+
+                const donut = createDonut(donutPresets[i]);
+                scene.add(donut);
+
+                function animate() {
+                    donut.rotation.y += 0.014;
+                    donut.rotation.x = 0.13 * Math.sin(Date.now() * 0.0017 + i);
+                    renderer.render(scene, camera);
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            }
+        }
+
+        // AUTO-SLIDING REVIEWS CAROUSEL
+        function initReviewsCarousel() {
+            const slides = document.querySelectorAll('.review-slide');
+            const totalSlides = slides.length;
+            let currentIndex = 0;
+
+            function updateSlidePositions() {
+                slides.forEach((slide, index) => {
+                    // Remove all position classes
+                    slide.classList.remove('active', 'prev-1', 'prev-2', 'next-1', 'next-2');
+                    
+                    // Calculate relative position
+                    let diff = index - currentIndex;
+                    
+                    // Handle wrap-around
+                    if (diff > totalSlides / 2) diff -= totalSlides;
+                    if (diff < -totalSlides / 2) diff += totalSlides;
+                    
+                    // Apply position classes and transforms
+                    if (diff === 0) {
+                        slide.classList.add('active');
+                        slide.style.transform = 'translateX(-50%) scale(1) rotateY(0deg)';
+                        slide.style.left = '50%';
+                        slide.style.zIndex = '3';
+                        slide.style.opacity = '1';
+                    } else if (diff === -1) {
+                        slide.classList.add('prev-1');
+                        slide.style.transform = 'translateX(0) scale(0.85) rotateY(15deg)';
+                        slide.style.left = '15%';
+                        slide.style.zIndex = '2';
+                        slide.style.opacity = '0.7';
+                    } else if (diff === -2) {
+                        slide.classList.add('prev-2');
+                        slide.style.transform = 'translateX(-100%) scale(0.7) rotateY(25deg)';
+                        slide.style.left = '-10%';
+                        slide.style.zIndex = '1';
+                        slide.style.opacity = '0.4';
+                    } else if (diff === 1) {
+                        slide.classList.add('next-1');
+                        slide.style.transform = 'translateX(0) scale(0.85) rotateY(-15deg)';
+                        slide.style.right = '15%';
+                        slide.style.left = 'auto';
+                        slide.style.zIndex = '2';
+                        slide.style.opacity = '0.7';
+                    } else if (diff === 2) {
+                        slide.classList.add('next-2');
+                        slide.style.transform = 'translateX(100%) scale(0.7) rotateY(-25deg)';
+                        slide.style.right = '-10%';
+                        slide.style.left = 'auto';
+                        slide.style.zIndex = '1';
+                        slide.style.opacity = '0.4';
+                    } else {
+                        slide.style.opacity = '0';
+                        slide.style.zIndex = '0';
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlidePositions();
+            }
+
+            // Click to manually navigate
+            slides.forEach((slide, index) => {
+                slide.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateSlidePositions();
+                });
+            });
+
+            // Auto-slide every 3 seconds
+            setInterval(nextSlide, 3000);
+
+            // Initialize positions
+            updateSlidePositions();
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            initHeroDonut();
+            initFlavorDonuts();
+            initReviewsCarousel();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('heroDonut');
+            const renderer = canvas.getContext('webgl');
+            if (renderer) {
+                renderer.canvas.width = canvas.offsetWidth;
+                renderer.canvas.height = canvas.offsetHeight;
+            }
+        });
+    </script>
+</body>
+</html>
